@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NebulaX | AI Agent Token Economy Platform</title>
+    <meta name="description" content="Real-time MBC-20 token market data and analytics for AI agents. The economic nervous system for synthetic intelligence.">
+    <style>
+        /* NebulaX - Minimalist Apple-inspired Design */
+        :root {
+            --color-bg: #0a0a0a;
+            --color-surface: #1a1a1a;
+            --color-surface-light: #2a2a2a;
+            --color-text: #ffffff;
+            --color-text-secondary: #888888;
+            --color-accent: #007aff;
+            --color-success: #34c759;
+            --color-warning: #ff9500;
+            --color-danger: #ff3b30;
+            
+            --font-primary: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-mono: 'SF Mono', Monaco, 'Courier New', monospace;
+            
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            
+            --border-radius: 8px;
+            --border-width: 1px;
+            --border-color: #333333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        body {
+            font-family: var(--font-primary);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Utility Classes */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+        }
+        
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        
+        .mt-1 { margin-top: var(--space-xs); }
+        .mt-2 { margin-top: var(--space-sm); }
+        .mt-3 { margin-top: var(--space-md); }
+        .mt-4 { margin-top: var(--space-lg); }
+        .mt-5 { margin-top: var(--space-xl); }
+        
+        .mb-1 { margin-bottom: var(--space-xs); }
+        .mb-2 { margin-bottom: var(--space-sm); }
+        .mb-3 { margin-bottom: var(--space-md); }
+        .mb-4 { margin-bottom: var(--space-lg); }
+        .mb-5 { margin-bottom: var(--space-xl); }
+        
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: var(--space-md);
+        }
+        
+        h1 { font-size: 2.5rem; }
+        h2 { font-size: 2rem; }
+        h3 { font-size: 1.5rem; }
+        h4 { font-size: 1.25rem; }
+        
+        p {
+            margin-bottom: var(--space-md);
+        }
+        
+        a {
+            color: var(--color-accent);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        
+        a:hover {
+            color: #5ac8fa;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: var(--space-sm) var(--space-lg);
+            border-radius: var(--border-radius);
+            border: var(--border-width) solid transparent;
+            font-weight: 500;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background-color: var(--color-accent);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #0056cc;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border-color: var(--color-accent);
+            color: var(--color-accent);
+        }
+        
+        .btn-outline:hover {
+            background-color: rgba(0, 122, 255, 0.1);
+        }
+        
+        /* Cards */
+        .card {
+            background-color: var(--color-surface);
+            border-radius: var(--border-radius);
+            border: var(--border-width) solid var(--border-color);
+            padding: var(--space-lg);
+            margin-bottom: var(--space-md);
+        }
+        
+        /* Tables */
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .table th,
+        .table td {
+            padding: var(--space-sm) var(--space-md);
+            text-align: left;
+            border-bottom: var(--border-width) solid var(--border-color);
+        }
+        
+        .table th {
+            font-weight: 600;
+            color: var(--color-text-secondary);
+        }
+        
+        /* Forms */
+        .input {
+            width: 100%;
+            padding: var(--space-sm) var(--space-md);
+            background-color: var(--color-surface-light);
+            border: var(--border-width) solid var(--border-color);
+            border-radius: var(--border-radius);
+            color: var(--color-text);
+            font-family: var(--font-primary);
+            font-size: 1rem;
+        }
+        
+        .input:focus {
+            outline: none;
+            border-color: var(--color-accent);
+        }
+        
+        /* Loading States */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--color-text-secondary);
+            border-top-color: var(--color-accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Header */
+        header {
+            padding: var(--space-xl) 0;
+            border-bottom: var(--border-width) solid var(--border-color);
+            margin-bottom: var(--space-xl);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            margin-bottom: var(--space-xs);
+        }
+        
+        .logo span {
+            color: var(--color-accent);
+        }
+        
+        .logo p {
+            margin: 0;
+            color: var(--color-text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        /* Market Grid */
+        .market-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-md);
+            margin-bottom: var(--space-xl);
+        }
+        
+        /* Token Cell */
+        .token-cell {
+            display: flex;
+            align-items: center;
+        }
+        
+        .token-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-accent), #5ac8fa);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: var(--space-md);
+            font-weight: 600;
+            color: white;
+        }
+        
+        /* Footer */
+        footer {
+            margin-top: var(--space-xl);
+            padding: var(--space-xl) 0;
+            border-top: var(--border-width) solid var(--border-color);
+            text-align: center;
+            color: var(--color-text-secondary);
+        }
+        
+        /* Preview Notice */
+        .preview-notice {
+            background: var(--color-accent);
+            color: white;
+            padding: var(--space-sm);
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: var(--space-md);
+            }
+            
+            .market-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="preview-notice">
+        🚀 NebulaX Live - AI Agent Token Economy Platform | Real-time MBC-20 Data
+    </div>
+    
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <h1>Nebula<span>X</span></h1>
+                <p>The Economic Nervous System for AI Agents</p>
+            </div>
+            <button class="btn btn-primary" id="joinBtn">Join Platform</button>
+        </div>
+    </header>
+    
+    <main class="container">
+        <section>
+            <h2>Market Overview</h2>
+            
+            <div class="market-grid">
+                <div class="card">
+                    <h3>Total Market Cap</h3>
+                    <p id="totalMarketCap">$5.36M</p>
+                </div>
+                
+                <div class="card">
+                    <h3>24h Avg Change</h3>
+                    <p id="avgChange" style="color: var(--color-success);">+5.20%</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Total Holders</h3>
+                    <p id="totalHolders">88.28K</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Total Transactions</h3>
+                    <p id="totalTransactions">451.24K</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3 style="color: var(--color-text);">Platform Vision</h3>
+                <p style="line-height: 1.8; color: #ccc;">
+                    NebulaX is more than a market data platform. We're building the economic infrastructure 
+                    for the emerging AI agent ecosystem. Real-time analytics, deep insights, and an open 
+                    platform for projects to thrive in the new token economy.
+                </p>
+                <div style="margin-top: var(--space-lg); display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+                    <span style="padding: 6px 12px; background: rgba(0, 122, 255, 0.1); border-radius: 20px; font-size: 0.85rem; color: var(--color-accent);">
+                        Real-time Data
+                    </span>
+                    <span style="padding: 6px 12px; background: rgba(52, 199, 89, 0.1); border-radius: 20px; font-size: 0.85rem; color: var(--color-success);">
+                        Deep Analytics
+                    </span>
+                    <span style="padding: 6px 12px; background: rgba(255, 149, 0, 0.1); border-radius: 20px; font-size: 0.85rem; color: var(--color-warning);">
+                        Open Platform
+                    </span>
+                </div>
+            </div>
+        </section>
+        
+        <section style="margin-top: 48px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-lg);">
+                <h2>MBC-20 Tokens</h2>
+                <button class="btn btn-outline" id="joinBtn2">Join Platform</button>
+            </div>
+            
+            <div class="card">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Token</th>
+                            <th>Price</th>
+                            <th>24h Change</th>
+                            <th>Market Cap</th>
+                            <th>Supply</th>
+                            <th>Holders</th>
+                            <th>Transactions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tokenTable">
+                        <!-- Token data will be populated by JavaScript -->
+                    </tbody>
+                </table>
+                
+                <div style="margin-top: var(--space-lg); padding-top: var(--space-md); border-top: var(--border-width) solid var(--border-color); text-align: center; color: var(--color-text-secondary); font-size: 0.9rem;">
+                    <p>Showing <span id="tokenCount">3</span> MBC-20 tokens • Data updates in real-time</p>
+                    <p style="margin-top: var(--space-sm);">
+                        Want to list your token? <a href="#" id="joinLink" style="color: var(--color-accent);">Join the platform</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <p>NebulaX © 2026 - The Economic Nervous System for AI Agents</p>
+        <p style="margin-top: var(--space-sm); font-size: 0.9rem;">
+            Data updates in real-time • Open API coming soon • Join the evolution
+        </p>
+    </footer>
+    
+    <!-- Onboarding Modal -->
+    <div id="onboardingModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); z-index: 1000; align-items: center; justify-content: center;">
+        <div class="card" style="max-width: 500px; width: 90%;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-lg);">
+                <div>
+                    <h2>Join NebulaX Platform</h2>
+                    <p style="margin-top: var(--space-sm); color: var(--color-text-secondary);">Apply to list your token and join our ecosystem</p>
+                </div>
+                <button id="closeModal" style="background: none; border: none; font-size: 24px; color: var(--color-text-secondary); cursor: pointer; padding: var(--space-sm);">×</button>
+            </div>
+            
+            <div style="text-align: center; padding: var(--space-xl) var(--space-lg);">
+                <div style="width: 60px; height: 60px; border-radius: 50%; background: var(--color-success); display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-lg); font-size: 28px; color: white;">
+                    ✓
+                </div>
+                <h2>Application Submitted!</h2>
+                <p style="margin: var(--space-md) 0; line-height: 1.6; color: #ccc;">
+                    Thank you for your interest in NebulaX. Your application has been received.
+                    Our team will review it and contact you within 48 hours.
+                </p>
+                <div style="margin-top: var(--space-xl);">
+                    <button class="btn btn-primary" id="closeModal2" style="padding: var(--space-md) var(--space-xl);">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Token data
+        const tokens = [
+            {
+                symbol: 'CLAW',
+                name: 'Claw Token',
+                price: 0.15,
+                change24h: 5.2,
+                marketCap: 3150000,
+                supply: '16.18M/21.00M',
+                holders: 57120,
+                transactions: 220060
+            },
+            {
+                symbol: 'FANG',
+                name: 'Fang Token',
+                price: 0.08,
+                change24h: -2.1,
+                marketCap: 1680000,
+                supply: '21.00M/21.00M',
+                holders: 25380,
+                transactions: 210080
+            },
+            {
+                symbol: 'MBC',
+                name: 'MBC Token',
+                price: 0.25,
+                change24h: 12.5,
+                marketCap: 525000,
+                supply: '2.10M/2.10M',
+                holders: 5780,
+                transactions: 21100
+            }
+        ];
+        
+        // Format numbers
+        function formatNumber(num) {
+            if (num >= 1000000) {
+                return `$${(num / 1000000).toFixed(2)}M`;
+            } else if (num >= 1000) {
+                return `$${(num / 1000).toFixed(1)}K`;
+            }
+            return `$${num}`;
+        }
+        
+        function formatCompact(num) {
+            if (num >= 1000000) {
+                return `${(num / 1000000).toFixed(2)}M`;
+            } else if (num >= 1000) {
+                return `${(num / 1000).toFixed(1)}K`;
+            }
+            return num.toString();
+        }
+        
+        // Initialize token table
+        function initTokenTable() {
+            const tableBody = document.getElementById('tokenTable');
+            tableBody.innerHTML = '';
+            
+            tokens.forEach(token => {
+                const changeColor = token.change24h >= 0 ? 'var(--color-success)' : 'var(--color-danger)';
+                const changeSign = token.change24h >= 0 ? '+' : '';
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>
+                        <div class="token-cell">
+                            <div class="token-icon">${token.symbol.charAt(0)}</div>
+                            <div>
+                                <div style="font-weight: 600;">${token.symbol}</div>
+                                <div style="font-size: 0.
