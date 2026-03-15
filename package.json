@@ -1,0 +1,12 @@
+{
+  "name": "nebula-x",
+  "version": "1.0.0",
+  "description": "NebulaX - AI Agent Token Economy Platform",
+  "homepage": "https://hellotee77.github.io/nebula-x/",
+  "scripts": {
+    "deploy": "echo 'Deployed via GitHub Pages'"
+  },
+  "keywords": ["ai", "token", "economy", "mbc-20"],
+  "author": "NebulaX Team",
+  "license": "MIT"
+}
